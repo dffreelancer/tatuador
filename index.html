@@ -1,0 +1,1714 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="SANGRE &amp; HIERRO — Estudio gótico de tatuaje de autor. Negro absoluto, rojo sangre, blanco puro y citas directas por WhatsApp." />
+  <meta name="theme-color" content="#000000" />
+  <meta property="og:title" content="SANGRE &amp; HIERRO — Estudio Gótico de Tatuaje" />
+  <meta property="og:description" content="Tatuaje gótico, blackwork y acentos rojo sangre sobre fondo negro total con tipografía blanca." />
+  <meta property="og:type" content="website" />
+  <title>SANGRE &amp; HIERRO — Estudio Gótico de Tatuaje</title>
+
+  <!-- Favicon SVG inline -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23000000'/%3E%3Cpolygon points='32,8 56,32 32,56 8,32' fill='none' stroke='%23D91E2A' stroke-width='3.5'/%3E%3Cpath d='M32 18v28M18 32h28' stroke='%23FFFFFF' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E" />
+
+  <!-- Google Fonts: Cinzel (títulos góticos) + Manrope (texto claro y legible) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ==========================================================================
+       1. VARIABLES DE DISEÑO (:ROOT) — NEGRO PURO, ROJO SANGRE Y BLANCO
+       ========================================================================== */
+    :root {
+      --bg-canvas: #000000;          /* Negro absoluto en toda la página */
+      --bg-surface: #000000;         /* Superficie negra limpia */
+      --bg-elevated: #0B0B0B;        /* Negro carbón sutil para contraste */
+      --bg-crimson-tint: #170305;    /* Tinte rojo sangre muy oscuro */
+
+      --ink-primary: #FFFFFF;        /* Blanco puro */
+      --ink-secondary: #E0E0E0;      /* Blanco suavizado */
+      --ink-muted: #A6A6A6;          /* Gris claro legible sobre negro */
+      --ink-inverse: #000000;
+
+      --accent-primary: #B8141E;       /* Rojo sangre intenso */
+      --accent-primary-hover: #E01E2B;/* Rojo sangre brillante */
+      --accent-secondary: #6E0A11;     /* Sangre profunda */
+      --whatsapp-green: #227849;
+      --whatsapp-green-hover: #2B8F58;
+
+      --border-subtle: rgba(255, 255, 255, 0.18);
+      --border-crimson: rgba(224, 30, 43, 0.52);
+      --border-strong: rgba(255, 255, 255, 0.34);
+
+      --font-display: 'Cinzel', Georgia, serif;
+      --font-body: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      --radius-sm: 4px;
+      --radius-md: 12px;
+      --radius-lg: 20px;
+      --radius-pill: 999px;
+
+      --shadow-sm: 0 10px 28px rgba(0, 0, 0, 0.85);
+      --shadow-md: 0 20px 48px rgba(0, 0, 0, 0.92);
+      --shadow-crimson: 0 12px 32px rgba(184, 20, 30, 0.34);
+
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --t-fast: 220ms;
+      --t-base: 360ms;
+
+      --container-max: 1200px;
+      --header-h: 78px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: calc(var(--header-h) + 16px);
+      font-size: 16px;
+    }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      color: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-primary-hover);
+      outline-offset: 3px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* ==========================================================================
+       2. UTILIDADES & BOTONES
+       ========================================================================== */
+    .container {
+      width: 100%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+      padding-inline: 20px;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding-inline: 36px;
+      }
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-primary-hover);
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 24px;
+      height: 1.5px;
+      background-color: var(--accent-primary-hover);
+    }
+
+    .h1, .h2, .h3 {
+      font-family: var(--font-display);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: 0.02em;
+      color: var(--ink-primary);
+    }
+
+    .h1 {
+      font-size: clamp(2.55rem, 5.6vw, 4.45rem);
+    }
+
+    .h2 {
+      font-size: clamp(1.95rem, 3.8vw, 3.05rem);
+    }
+
+    .h3 {
+      font-size: clamp(1.22rem, 1.8vw, 1.48rem);
+    }
+
+    .lead {
+      font-size: clamp(0.98rem, 1.25vw, 1.12rem);
+      color: var(--ink-secondary);
+      max-width: 54ch;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 48px;
+      padding: 0 24px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.03em;
+      transition: transform var(--t-fast) var(--ease-out),
+                  background-color var(--t-fast) var(--ease-out),
+                  border-color var(--t-fast) var(--ease-out),
+                  box-shadow var(--t-fast) var(--ease-out);
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn:active {
+      transform: translateY(0);
+    }
+
+    .btn-crimson {
+      background-color: var(--accent-primary);
+      color: var(--ink-primary);
+      box-shadow: var(--shadow-crimson);
+    }
+
+    .btn-crimson:hover {
+      background-color: var(--accent-primary-hover);
+    }
+
+    .btn-white {
+      background-color: var(--ink-primary);
+      color: var(--ink-inverse);
+    }
+
+    .btn-white:hover {
+      background-color: var(--ink-secondary);
+    }
+
+    .btn-whatsapp {
+      background-color: var(--whatsapp-green);
+      color: #FFFFFF;
+      box-shadow: 0 12px 26px rgba(34, 120, 73, 0.28);
+    }
+
+    .btn-whatsapp:hover {
+      background-color: var(--whatsapp-green-hover);
+    }
+
+    .btn-lg {
+      min-height: 54px;
+      padding: 0 30px;
+      font-size: 0.96rem;
+    }
+
+    /* Reveal al scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity var(--t-base) var(--ease-out), transform var(--t-base) var(--ease-out);
+    }
+
+    .reveal.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ==========================================================================
+       3. NAVEGACIÓN & MENÚ MÓVIL
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      height: var(--header-h);
+      background-color: #000000;
+      border-bottom: 1px solid var(--border-subtle);
+      transition: border-color var(--t-fast) var(--ease-out);
+    }
+
+    .site-header.is-scrolled {
+      border-bottom-color: var(--border-crimson);
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .brand-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-display);
+      font-size: 1.32rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+    }
+
+    .brand-sigil {
+      width: 11px;
+      height: 11px;
+      transform: rotate(45deg);
+      background-color: var(--accent-primary-hover);
+    }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+      position: relative;
+      padding-block: 4px;
+      transition: color var(--t-fast) var(--ease-out);
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 1.5px;
+      background-color: var(--accent-primary-hover);
+      transition: width var(--t-fast) var(--ease-out);
+    }
+
+    .nav-links a:hover,
+    .nav-links a:focus-visible {
+      color: var(--ink-primary);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .header-cta {
+      min-height: 42px;
+      padding: 0 20px;
+      font-size: 0.82rem;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background-color: var(--bg-canvas);
+      color: var(--ink-primary);
+    }
+
+    @media (min-width: 900px) {
+      .nav-desktop {
+        display: flex;
+      }
+      .menu-toggle {
+        display: none;
+      }
+    }
+
+    /* Cajón móvil */
+    .mobile-drawer {
+      position: fixed;
+      inset: var(--header-h) 0 0 0;
+      background-color: var(--bg-canvas);
+      z-index: 99;
+      padding: 32px 24px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+      transform: translateX(100%);
+      visibility: hidden;
+      transition: transform var(--t-base) var(--ease-out), visibility var(--t-base);
+      border-top: 1px solid var(--border-crimson);
+    }
+
+    .mobile-drawer.is-open {
+      transform: translateX(0);
+      visibility: visible;
+    }
+
+    .mobile-nav-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .mobile-nav-list a {
+      display: block;
+      padding: 16px 6px;
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      color: var(--ink-primary);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .mobile-drawer-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       4. HERO GÓTICO
+       ========================================================================== */
+    .hero {
+      padding-block: 42px 72px;
+      background-color: var(--bg-canvas);
+    }
+
+    @media (min-width: 900px) {
+      .hero {
+        padding-block: 58px 92px;
+      }
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .hero-grid {
+        grid-template-columns: 1.06fr 0.94fr;
+        gap: 54px;
+      }
+    }
+
+    .hero-copy {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    .hero-copy h1 span {
+      color: var(--accent-primary-hover);
+      display: block;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 6px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      margin-top: 16px;
+      padding-top: 24px;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .stat-num {
+      font-family: var(--font-display);
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      display: block;
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 4px;
+      display: block;
+    }
+
+    .hero-visual {
+      position: relative;
+    }
+
+    .hero-frame {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-crimson);
+      background-color: var(--bg-canvas);
+      box-shadow: var(--shadow-md);
+      aspect-ratio: 4 / 5;
+      max-height: 600px;
+      width: 100%;
+    }
+
+    .hero-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: contrast(1.14) brightness(0.92) saturate(0.75);
+      transition: transform 750ms var(--ease-out);
+    }
+
+    .hero-frame:hover img {
+      transform: scale(1.03);
+    }
+
+    .hero-badge-card {
+      position: relative;
+      margin-top: -32px;
+      margin-inline: 16px;
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-crimson);
+      border-radius: var(--radius-md);
+      padding: 16px 20px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .hero-badge-card {
+        position: absolute;
+        bottom: 24px;
+        left: -24px;
+        right: auto;
+        margin: 0;
+        max-width: 335px;
+      }
+    }
+
+    .badge-kicker {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent-primary-hover);
+      display: block;
+      margin-bottom: 3px;
+    }
+
+    .badge-title {
+      font-family: var(--font-display);
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+    }
+
+    .badge-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--ink-primary);
+      background-color: var(--accent-primary);
+      padding: 5px 12px;
+      border-radius: var(--radius-pill);
+      white-space: nowrap;
+    }
+
+    /* ==========================================================================
+       5. CINTA GÓTICA DE ESTILOS
+       ========================================================================== */
+    .marquee-band {
+      background-color: var(--bg-crimson-tint);
+      border-top: 1px solid var(--border-crimson);
+      border-bottom: 1px solid var(--border-crimson);
+      padding-block: 15px;
+      overflow: hidden;
+    }
+
+    .marquee-track {
+      display: flex;
+      gap: 40px;
+      width: max-content;
+      animation: marqueeSlide 30s linear infinite;
+    }
+
+    .marquee-band:hover .marquee-track {
+      animation-play-state: paused;
+    }
+
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink-primary);
+      white-space: nowrap;
+    }
+
+    .marquee-blood {
+      width: 7px;
+      height: 7px;
+      transform: rotate(45deg);
+      background-color: var(--accent-primary-hover);
+    }
+
+    @keyframes marqueeSlide {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* ==========================================================================
+       6. PORTAFOLIO CON FILTROS INTERACTIVOS
+       ========================================================================== */
+    .portfolio-section {
+      padding-block: 84px;
+      background-color: var(--bg-canvas);
+    }
+
+    .section-header {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    @media (min-width: 768px) {
+      .section-header-row {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 38px;
+    }
+
+    .filter-btn {
+      padding: 10px 20px;
+      border-radius: var(--radius-pill);
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.05em;
+      background-color: var(--bg-canvas);
+      color: var(--ink-secondary);
+      border: 1px solid var(--border-subtle);
+      transition: all var(--t-fast) var(--ease-out);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--border-crimson);
+      color: var(--ink-primary);
+    }
+
+    .filter-btn.is-active {
+      background-color: var(--accent-primary);
+      color: var(--ink-primary);
+      border-color: var(--accent-primary);
+    }
+
+    .works-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+
+    @media (min-width: 640px) {
+      .works-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .works-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .work-card {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform var(--t-base) var(--ease-out),
+                  border-color var(--t-base) var(--ease-out),
+                  box-shadow var(--t-base) var(--ease-out);
+    }
+
+    .work-card[hidden] {
+      display: none;
+    }
+
+    .work-card:hover {
+      transform: translateY(-6px);
+      border-color: var(--border-crimson);
+      box-shadow: var(--shadow-md);
+    }
+
+    .work-media {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      background-color: var(--bg-elevated);
+    }
+
+    .work-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: contrast(1.12) brightness(0.92) saturate(0.75);
+      transition: transform 600ms var(--ease-out);
+    }
+
+    .work-card:hover .work-media img {
+      transform: scale(1.05);
+    }
+
+    .work-tag {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background-color: #000000;
+      color: var(--accent-primary-hover);
+      border: 1px solid var(--border-crimson);
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: var(--radius-pill);
+    }
+
+    .work-body {
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 10px;
+    }
+
+    .work-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .work-zone {
+      font-size: 0.76rem;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      white-space: nowrap;
+    }
+
+    .work-desc {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      flex: 1;
+    }
+
+    .work-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 14px;
+      margin-top: 6px;
+      border-top: 1px solid var(--border-subtle);
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    .book-piece-link {
+      font-weight: 700;
+      color: var(--accent-primary-hover);
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: transform var(--t-fast) var(--ease-out), color var(--t-fast) var(--ease-out);
+    }
+
+    .book-piece-link:hover {
+      color: var(--ink-primary);
+      transform: translateX(3px);
+    }
+
+    /* ==========================================================================
+       7. RITUAL DE ESTUDIO & ESTÁNDAR
+       ========================================================================== */
+    .studio-section {
+      background-color: var(--bg-canvas);
+      padding-block: 84px;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .studio-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    @media (min-width: 960px) {
+      .studio-grid {
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 60px;
+      }
+    }
+
+    .studio-visual {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      border: 1px solid var(--border-crimson);
+      aspect-ratio: 4 / 5;
+      max-height: 580px;
+      box-shadow: var(--shadow-md);
+    }
+
+    .studio-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: contrast(1.14) brightness(0.9) saturate(0.75);
+    }
+
+    .steps-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      margin-top: 26px;
+    }
+
+    .step-card {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      display: grid;
+      grid-template-columns: 46px 1fr;
+      gap: 18px;
+      align-items: start;
+      transition: border-color var(--t-fast) var(--ease-out);
+    }
+
+    .step-card:hover {
+      border-color: var(--border-crimson);
+    }
+
+    .step-num {
+      width: 46px;
+      height: 46px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-crimson);
+      background-color: var(--bg-crimson-tint);
+      color: var(--accent-primary-hover);
+      font-family: var(--font-display);
+      font-weight: 700;
+      font-size: 1.1rem;
+      display: grid;
+      place-items: center;
+    }
+
+    .step-content p {
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+      margin-top: 4px;
+    }
+
+    /* ==========================================================================
+       8. CITAS DIRECTAS POR WHATSAPP
+       ========================================================================== */
+    .booking-section {
+      padding-block: 84px;
+      background-color: var(--bg-canvas);
+    }
+
+    .booking-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+    }
+
+    @media (min-width: 960px) {
+      .booking-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 48px;
+        align-items: stretch;
+      }
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    @media (min-width: 540px) {
+      .info-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .info-card {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-md);
+      padding: 18px 20px;
+    }
+
+    .info-card strong {
+      display: block;
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--accent-primary-hover);
+      margin-bottom: 6px;
+    }
+
+    .info-card p {
+      font-size: 0.94rem;
+      color: var(--ink-primary);
+      font-weight: 500;
+    }
+
+    .manifesto-box {
+      margin-top: 20px;
+      background-color: var(--bg-crimson-tint);
+      border: 1px solid var(--border-crimson);
+      border-left: 3px solid var(--accent-primary-hover);
+      border-radius: var(--radius-sm);
+      padding: 20px 22px;
+    }
+
+    .manifesto-box blockquote {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.15rem;
+      line-height: 1.5;
+      color: var(--ink-primary);
+    }
+
+    .manifesto-box cite {
+      display: block;
+      margin-top: 10px;
+      font-style: normal;
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink-secondary);
+    }
+
+    .whatsapp-panel {
+      background-color: var(--bg-canvas);
+      border: 1px solid var(--border-crimson);
+      border-radius: var(--radius-lg);
+      padding: 30px;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    @media (min-width: 640px) {
+      .whatsapp-panel {
+        padding: 40px;
+      }
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      align-self: flex-start;
+      padding: 6px 14px;
+      border-radius: var(--radius-pill);
+      background-color: var(--bg-crimson-tint);
+      border: 1px solid var(--border-crimson);
+      color: var(--ink-primary);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .status-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: var(--accent-primary-hover);
+    }
+
+    .checklist {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding-block: 18px;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .checklist li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.92rem;
+      color: var(--ink-secondary);
+    }
+
+    .checklist li::before {
+      content: "◆";
+      font-size: 0.65rem;
+      color: var(--accent-primary-hover);
+    }
+
+    .panel-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .panel-note {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      text-align: center;
+    }
+
+    /* ==========================================================================
+       9. FOOTER
+       ========================================================================== */
+    .site-footer {
+      background-color: var(--bg-canvas);
+      border-top: 1px solid var(--border-subtle);
+      color: var(--ink-secondary);
+      padding-block: 48px 32px;
+    }
+
+    .footer-top {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    @media (min-width: 768px) {
+      .footer-top {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+
+    .footer-nav {
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 22px;
+      font-size: 0.82rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .footer-nav a:hover {
+      color: var(--accent-primary-hover);
+    }
+
+    .footer-bottom {
+      padding-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+    }
+
+    @media (min-width: 768px) {
+      .footer-bottom {
+        flex-direction: row;
+        justify-content: space-between;
+      }
+    }
+
+    /* ==========================================================================
+       10. MOVIMIENTO REDUCIDO
+       ========================================================================== */
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      .marquee-track {
+        animation: none;
+      }
+      .reveal {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .btn,
+      .work-card,
+      .hero-frame img,
+      .work-media img,
+      .mobile-drawer {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Encabezado -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-logo" aria-label="SANGRE &amp; HIERRO - Inicio">
+        <span class="brand-sigil" aria-hidden="true"></span>
+        <span>SANGRE &amp; HIERRO</span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Navegación principal">
+        <ul class="nav-links">
+          <li><a href="#portafolio">Obras</a></li>
+          <li><a href="#estudio">Estudio</a></li>
+          <li><a href="#citas">Citas</a></li>
+        </ul>
+        <a
+          href="https://wa.me/59899000000?text=Hola%20SANGRE%20%26%20HIERRO%2C%20quiero%20consultar%20disponibilidad%20para%20una%20cita."
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-whatsapp header-cta"
+        >
+          Agendar por WhatsApp
+        </a>
+      </nav>
+
+      <button
+        type="button"
+        class="menu-toggle"
+        id="menuToggle"
+        aria-expanded="false"
+        aria-controls="mobileDrawer"
+        aria-label="Abrir menú de navegación"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+          <line x1="3" y1="7" x2="21" y2="7"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="17" x2="21" y2="17"></line>
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Menú móvil -->
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Menú móvil">
+    <ul class="mobile-nav-list">
+      <li><a href="#portafolio" class="drawer-link">Obras</a></li>
+      <li><a href="#estudio" class="drawer-link">Estudio</a></li>
+      <li><a href="#citas" class="drawer-link">Citas</a></li>
+    </ul>
+    <div class="mobile-drawer-actions">
+      <a
+        href="https://wa.me/59899000000?text=Hola%20SANGRE%20%26%20HIERRO%2C%20quiero%20consultar%20disponibilidad%20para%20una%20cita."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-whatsapp drawer-link"
+      >
+        Agendar directo por WhatsApp
+      </a>
+    </div>
+  </aside>
+
+  <main id="inicio">
+    <!-- Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <span class="eyebrow">Estudio gótico · Tinta &amp; oficio</span>
+          <h1 class="h1">Donde la sombra y la <span>sangre dejan huella.</span></h1>
+          <p class="lead">
+            Tatuaje gótico, blackwork denso y composiciones con acentos rojo sangre pensadas para perdurar. Trabajamos por cita en un espacio oscuro, sobrio y de máxima precisión.
+          </p>
+          <div class="hero-actions">
+            <a href="#portafolio" class="btn btn-crimson">Ver archivo de obras</a>
+            <a
+              href="https://wa.me/59899000000?text=Hola%20SANGRE%20%26%20HIERRO%2C%20quiero%20cotizar%20un%20dise%C3%B1o%20g%C3%B3tico%20a%20medida."
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-whatsapp"
+            >
+              Cotizar por WhatsApp
+            </a>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <span class="stat-num">100%</span>
+              <span class="stat-label">Piezas originales</span>
+            </div>
+            <div>
+              <span class="stat-num">1 × 1</span>
+              <span class="stat-label">Sesión privada</span>
+            </div>
+            <div>
+              <span class="stat-num">PRO</span>
+              <span class="stat-label">Asepsia clínica</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="hero-frame">
+            <img
+              src="https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?w=900&q=80&auto=format"
+              alt="Sesión de tatuaje oscuro con precisión y contraste dramático"
+              width="900"
+              height="1125"
+              loading="eager"
+            />
+          </div>
+          <div class="hero-badge-card">
+            <div>
+              <span class="badge-kicker">Agenda abierta</span>
+              <div class="badge-title">Gótico, blackwork &amp; crimson</div>
+            </div>
+            <span class="badge-tag">Por cita</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cinta de especialidades -->
+    <div class="marquee-band" aria-label="Estilos góticos y de tinta">
+      <div class="marquee-track">
+        <span class="marquee-item"><span class="marquee-blood"></span>Gótico &amp; Grabado Oscuro</span>
+        <span class="marquee-item"><span class="marquee-blood"></span>Blackwork &amp; Rojo Sangre</span>
+        <span class="marquee-item"><span class="marquee-blood"></span>Simbolismo &amp; Anatomía</span>
+        <span class="marquee-item"><span class="marquee-blood"></span>Asepsia &amp; Agujas Estériles</span>
+        <span class="marquee-item"><span class="marquee-blood"></span>Gótico &amp; Grabado Oscuro</span>
+        <span class="marquee-item"><span class="marquee-blood"></span>Blackwork &amp; Rojo Sangre</span>
+        <span class="marquee-item"><span class="marquee-blood"></span>Simbolismo &amp; Anatomía</span>
+        <span class="marquee-item"><span class="marquee-blood"></span>Asepsia &amp; Agujas Estériles</span>
+      </div>
+    </div>
+
+    <!-- Portafolio filtrable -->
+    <section class="portfolio-section" id="portafolio">
+      <div class="container">
+        <div class="section-header section-header-row reveal">
+          <div>
+            <span class="eyebrow">Códice de tinta</span>
+            <h2 class="h2" style="margin-top: 10px;">Obras &amp; series</h2>
+          </div>
+          <p class="lead">
+            Filtrá por lenguaje visual y consultá directo por WhatsApp para adaptar medidas, zona o detalles en rojo sangre.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="tablist" aria-label="Filtrar obras por estilo">
+          <button type="button" class="filter-btn is-active" role="tab" aria-selected="true" data-filter="all">Todas</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="gotico">Gótico &amp; grabado</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="blackwork">Blackwork</button>
+          <button type="button" class="filter-btn" role="tab" aria-selected="false" data-filter="crimson">Acento rojo sangre</button>
+        </div>
+
+        <div class="works-grid">
+          <!-- Obra 1 -->
+          <article class="work-card reveal" data-category="gotico">
+            <div class="work-media">
+              <span class="work-tag">Gótico</span>
+              <img
+                src="https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?w=800&q=80&auto=format"
+                alt="Ejemplo de tatuaje gótico en estudio oscuro"
+                width="800"
+                height="1000"
+                loading="lazy"
+              />
+            </div>
+            <div class="work-body">
+              <div class="work-top">
+                <h3 class="h3">Catedral de Sombra</h3>
+                <span class="work-zone">Antebrazo</span>
+              </div>
+              <p class="work-desc">
+                Arquitectura gótica, arcos afilados y contraste marcado con negro sólido y tramado fino.
+              </p>
+              <div class="work-footer">
+                <span>Sesión 3–4 h</span>
+                <a
+                  href="https://wa.me/59899000000?text=Hola%20SANGRE%20%26%20HIERRO%2C%20me%20interesa%20consultar%20por%20una%20pieza%20estilo%20Catedral%20de%20Sombra."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="book-piece-link"
+                >
+                  Consultar por WhatsApp →
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Obra 2 -->
+          <article class="work-card reveal" data-category="crimson">
+            <div class="work-media">
+              <span class="work-tag">Rojo sangre</span>
+              <img
+                src="https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?w=800&q=80&auto=format"
+                alt="Ejemplo de tatuaje con acento rojo sangre"
+                width="800"
+                height="1000"
+                loading="lazy"
+              />
+            </div>
+            <div class="work-body">
+              <div class="work-top">
+                <h3 class="h3">Estigma Carmesí</h3>
+                <span class="work-zone">Brazo / Pecho</span>
+              </div>
+              <p class="work-desc">
+                Tinta negra de alta densidad combinada con pulsos de rojo sangre para generar tensión visual.
+              </p>
+              <div class="work-footer">
+                <span>Sesión 2–3 h</span>
+                <a
+                  href="https://wa.me/59899000000?text=Hola%20SANGRE%20%26%20HIERRO%2C%20quiero%20cotizar%20una%20pieza%20con%20acento%20rojo%20sangre%20tipo%20Estigma%20Carmes%C3%AD."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="book-piece-link"
+                >
+                  Consultar por WhatsApp →
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Obra 3 -->
+          <article class="work-card reveal" data-category="blackwork">
+            <div class="work-media">
+              <span class="work-tag">Blackwork</span>
+              <img
+                src="https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?w=800&q=80&auto=format"
+                alt="Ejemplo de tatuaje blackwork en sesión privada"
+                width="800"
+                height="1000"
+                loading="lazy"
+              />
+            </div>
+            <div class="work-body">
+              <div class="work-top">
+                <h3 class="h3">Vigilia de Ceniza</h3>
+                <span class="work-zone">Hombro / Costado</span>
+              </div>
+              <p class="work-desc">
+                Masas oscuras con respiros calculados para adaptarse a la curvatura natural del cuerpo.
+              </p>
+              <div class="work-footer">
+                <span>Sesión 3–4.5 h</span>
+                <a
+                  href="https://wa.me/59899000000?text=Hola%20SANGRE%20%26%20HIERRO%2C%20me%20interesa%20una%20pieza%20Blackwork%20estilo%20Vigilia%20de%20Ceniza."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="book-piece-link"
+                >
+                  Consultar por WhatsApp →
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Obra 4 -->
+          <article class="work-card reveal" data-category="gotico">
+            <div class="work-media">
+              <span class="work-tag">Gótico</span>
+              <img
+                src="https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?w=800&q=80&auto=format"
+                alt="Ejemplo de tatuaje de simbología gótica"
+                width="800"
+                height="1000"
+                loading="lazy"
+              />
+            </div>
+            <div class="work-body">
+              <div class="work-top">
+                <h3 class="h3">Relicario &amp; Espina</h3>
+                <span class="work-zone">Muslo / Gemelo</span>
+              </div>
+              <p class="work-desc">
+                Simbología sombría, trazos firmes y acabado limpio que mantiene fuerza con el paso del tiempo.
+              </p>
+              <div class="work-footer">
+                <span>Sesión 3.5 h</span>
+                <a
+                  href="https://wa.me/59899000000?text=Hola%20SANGRE%20%26%20HIERRO%2C%20quiero%20consultar%20por%20Relicario%20%26%20Espina."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="book-piece-link"
+                >
+                  Consultar por WhatsApp →
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Obra 5 -->
+          <article class="work-card reveal" data-category="crimson">
+            <div class="work-media">
+              <span class="work-tag">Rojo sangre</span>
+              <img
+                src="https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?w=800&q=80&auto=format"
+                alt="Ejemplo de composición con detalle carmesí"
+                width="800"
+                height="1000"
+                loading="lazy"
+              />
+            </div>
+            <div class="work-body">
+              <div class="work-top">
+                <h3 class="h3">Rosa de Medianoche</h3>
+                <span class="work-zone">Antebrazo / Mano</span>
+              </div>
+              <p class="work-desc">
+                Pétalos sombreados en negro intenso con detalles en rojo sangre que rompen la monocromía.
+              </p>
+              <div class="work-footer">
+                <span>Sesión 2–3 h</span>
+                <a
+                  href="https://wa.me/59899000000?text=Hola%20SANGRE%20%26%20HIERRO%2C%20quiero%20cotizar%20un%20dise%C3%B1o%20tipo%20Rosa%20de%20Medianoche."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="book-piece-link"
+                >
+                  Consultar por WhatsApp →
+                </a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Obra 6 -->
+          <article class="work-card reveal" data-category="blackwork">
+            <div class="work-media">
+              <span class="work-tag">Blackwork</span>
+              <img
+                src="https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?w=800&q=80&auto=format"
+                alt="Ejemplo de proyecto blackwork de gran formato"
+                width="800"
+                height="1000"
+                loading="lazy"
+              />
+            </div>
+            <div class="work-body">
+              <div class="work-top">
+                <h3 class="h3">Abismo &amp; Filo</h3>
+                <span class="work-zone">Espalda / Costado</span>
+              </div>
+              <p class="work-desc">
+                Proyectos de formato medio o grande construidos por sesiones para lograr saturación pareja.
+              </p>
+              <div class="work-footer">
+                <span>Por etapas</span>
+                <a
+                  href="https://wa.me/59899000000?text=Hola%20SANGRE%20%26%20HIERRO%2C%20quiero%20consultar%20por%20un%20proyecto%20Blackwork%20de%20formato%20grande."
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="book-piece-link"
+                >
+                  Consultar por WhatsApp →
+                </a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Proceso y estudio -->
+    <section class="studio-section" id="estudio">
+      <div class="container studio-grid">
+        <div class="studio-visual reveal">
+          <img
+            src="https://images.unsplash.com/photo-1598371839696-5c5bb00bdc28?w=900&q=80&auto=format"
+            alt="Escena de estudio gótico de tatuaje en sesión"
+            width="900"
+            height="1125"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="reveal">
+          <span class="eyebrow">El ritual del estudio</span>
+          <h2 class="h2" style="margin-top: 10px;">Sin apuros, sin plantillas genéricas</h2>
+          <p class="lead" style="margin-top: 12px;">
+            Cada pieza se diseña desde cero según la proporción del cuerpo, el contraste buscado y la duración cómoda de la sesión.
+          </p>
+
+          <div class="steps-list">
+            <div class="step-card">
+              <span class="step-num">01</span>
+              <div class="step-content">
+                <h3 class="h3">Idea, zona y escala</h3>
+                <p>Conversamos tu concepto, ubicación aproximada y tamaño real para darte una cotización honesta.</p>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <span class="step-num">02</span>
+              <div class="step-content">
+                <h3 class="h3">Boceto exclusivo y ajuste</h3>
+                <p>Dibujamos la composición a medida y refinamos detalles antes de pasar al esténcil en piel.</p>
+              </div>
+            </div>
+
+            <div class="step-card">
+              <span class="step-num">03</span>
+              <div class="step-content">
+                <h3 class="h3">Sesión privada y curación</h3>
+                <p>Trabajamos a puerta cerrada con material descartable estéril y guía clara para tu cicatrización.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Citas directas por WhatsApp -->
+    <section class="booking-section" id="citas">
+      <div class="container booking-grid">
+        <div class="reveal">
+          <span class="eyebrow">Citas &amp; consultas</span>
+          <h2 class="h2" style="margin-top: 10px;">Reservá tu turno directo por WhatsApp</h2>
+          <p class="lead" style="margin-top: 12px;">
+            Escribinos con tu idea, zona del cuerpo, tamaño aproximado y un par de referencias. Te respondemos directo para coordinar fecha y seña.
+          </p>
+
+          <div class="info-grid">
+            <div class="info-card">
+              <strong>Modalidad</strong>
+              <p>Estudio privado · Solo con cita</p>
+            </div>
+            <div class="info-card">
+              <strong>Atención</strong>
+              <p>Lun a Sáb · 10:00 a 20:00</p>
+            </div>
+          </div>
+
+          <div class="manifesto-box">
+            <blockquote>
+              “La oscuridad no es ausencia de forma: es el terreno donde el trazo y el rojo cobran verdadera presencia.”
+            </blockquote>
+            <cite>— SANGRE &amp; HIERRO · Tatuaje Gótico</cite>
+          </div>
+        </div>
+
+        <div class="whatsapp-panel reveal">
+          <div>
+            <span class="status-pill">
+              <span class="status-dot" aria-hidden="true"></span>
+              Agenda abierta · Atención directa
+            </span>
+            <h3 class="h2" style="margin-top: 18px;">Hablá directo por WhatsApp</h3>
+            <p class="lead" style="margin-top: 10px;">
+              Sin formularios largos. Abrí el chat y contanos qué querés tatuarte para revisar fechas disponibles.
+            </p>
+          </div>
+
+          <ul class="checklist">
+            <li>Cotización orientativa según tamaño, zona y detalle</li>
+            <li>Diseños custom góticos, blackwork o con rojo sangre</li>
+            <li>Indicaciones previas y cuidados posteriores incluidos</li>
+          </ul>
+
+          <div class="panel-actions">
+            <a
+              href="https://wa.me/59899000000?text=Hola%20SANGRE%20%26%20HIERRO%2C%20quiero%20consultar%20por%20un%20tatuaje.%20Mi%20idea%20es%3A%20"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn btn-whatsapp btn-lg"
+            >
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2zm5.82 14.01c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.77-2.18 1.04-2.48.27-.3.59-.37.79-.37.2 0 .39 0 .56.01.18.01.42-.07.66.5.24.59.83 2.03.9 2.18.07.15.12.32.02.52-.1.2-.15.32-.3.5-.15.17-.31.39-.45.52-.15.15-.3.31-.13.61.17.3.77 1.27 1.65 2.05 1.13 1.01 2.09 1.32 2.39 1.47.3.15.47.12.65-.07.17-.2.74-.86.94-1.16.2-.3.39-.25.66-.15.27.1 1.73.82 2.03.96.3.15.5.22.57.35.07.12.07.72-.17 1.4z"/>
+              </svg>
+              Escribir ahora por WhatsApp
+            </a>
+            <span class="panel-note">Atención de lunes a sábado de 10:00 a 20:00</span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-top">
+        <a href="#inicio" class="brand-logo">
+          <span class="brand-sigil" aria-hidden="true"></span>
+          <span>SANGRE &amp; HIERRO</span>
+        </a>
+
+        <ul class="footer-nav">
+          <li><a href="#portafolio">Obras</a></li>
+          <li><a href="#estudio">Estudio</a></li>
+          <li><a href="#citas">Citas</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        <span>© <span id="currentYear">2026</span> SANGRE &amp; HIERRO. Todos los derechos reservados.</span>
+        <span>Tatuaje gótico · Tinta y precisión.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       JAVASCRIPT: MENÚ MÓVIL, FILTROS Y REVEAL SCROLL
+       ======================================================================== -->
+  <script>
+    (function () {
+      const yearEl = document.getElementById("currentYear");
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+
+      // 1. Header al hacer scroll
+      const header = document.getElementById("siteHeader");
+      function onScrollHeader() {
+        if (!header) return;
+        header.classList.toggle("is-scrolled", window.scrollY > 12);
+      }
+      window.addEventListener("scroll", onScrollHeader, { passive: true });
+      onScrollHeader();
+
+      // 2. Menú móvil
+      const menuToggle = document.getElementById("menuToggle");
+      const mobileDrawer = document.getElementById("mobileDrawer");
+      const drawerLinks = document.querySelectorAll(".drawer-link");
+
+      function setDrawerState(open) {
+        if (!menuToggle || !mobileDrawer) return;
+        menuToggle.setAttribute("aria-expanded", String(open));
+        menuToggle.setAttribute(
+          "aria-label",
+          open ? "Cerrar menú de navegación" : "Abrir menú de navegación"
+        );
+        mobileDrawer.classList.toggle("is-open", open);
+        document.body.style.overflow = open ? "hidden" : "";
+      }
+
+      if (menuToggle) {
+        menuToggle.addEventListener("click", function () {
+          const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+          setDrawerState(!isOpen);
+        });
+      }
+
+      drawerLinks.forEach(function (link) {
+        link.addEventListener("click", function () {
+          setDrawerState(false);
+        });
+      });
+
+      document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && menuToggle && menuToggle.getAttribute("aria-expanded") === "true") {
+          setDrawerState(false);
+          menuToggle.focus();
+        }
+      });
+
+      // 3. Aparición con IntersectionObserver
+      const revealElements = document.querySelectorAll(".reveal");
+      const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      if (prefersReducedMotion || !("IntersectionObserver" in window)) {
+        revealElements.forEach(function (el) {
+          el.classList.add("is-visible");
+        });
+      } else {
+        const observer = new IntersectionObserver(
+          function (entries) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.12, rootMargin: "0px 0px -30px 0px" }
+        );
+        revealElements.forEach(function (el) {
+          observer.observe(el);
+        });
+      }
+
+      // 4. Filtros de portafolio
+      const filterButtons = document.querySelectorAll(".filter-btn");
+      const workCards = document.querySelectorAll(".work-card");
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          const selectedFilter = btn.getAttribute("data-filter");
+
+          filterButtons.forEach(function (b) {
+            const active = b === btn;
+            b.classList.toggle("is-active", active);
+            b.setAttribute("aria-selected", String(active));
+          });
+
+          workCards.forEach(function (card) {
+            const category = card.getAttribute("data-category");
+            const matches = selectedFilter === "all" || category === selectedFilter;
+            card.hidden = !matches;
+            if (matches) {
+              card.classList.add("is-visible");
+            }
+          });
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
